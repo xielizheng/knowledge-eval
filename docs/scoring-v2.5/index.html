@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>知识库评测｜五项怎么算出总分？</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f2d;--teal:#00694f;--soft:#496560;--line:#dce6df;--num:"Avenir Next","Segoe UI",system-ui,sans-serif}
+body{margin:0;background:#f7f9f5;color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd{margin:0}
+main{max-width:1030px;width:91%;margin:0 auto;padding:26px 0 48px}
+header,.brand,.question,.footrow,summary,.led,.title{display:flex;align-items:center;gap:10px}
+header,.question,.footrow,summary{justify-content:space-between}
+header{color:var(--soft);font-size:14px}
+.brand{color:var(--ink);font-weight:650;font-size:16px}
+.brand svg{width:30px;height:30px}
+h1{font-size:clamp(32px,3.45vw,44px);font-weight:730;letter-spacing:-.035em;line-height:1.32;margin:24px 0 15px}
+em{font-style:normal;color:var(--teal)}
+.led{gap:15px;flex-wrap:wrap;font-weight:550;font-size:17px;margin-bottom:22px}
+.led p{display:flex;gap:8px;align-items:center}
+.led i{width:5px;height:5px;border-radius:50%;background:#9eaaa3}
+.score{display:inline-flex;align-items:center;justify-content:center;color:#3a5651;min-width:42px;height:31px;border-radius:10px;padding:0 6px;font:600 18px/1 var(--num);font-variant-numeric:tabular-nums}
+.stop{background:#fbe2db;color:#a23823}.hold{background:#ffefce;color:#935006}.pass{background:#d7f2e2;color:#006345}
+.shell{padding:5px;background:#e3ebe4;border-radius:24px;box-shadow:0 15px 24px -25px #0545324a}
+.paper{overflow:hidden;border-radius:19px;background:white}
+.question{background:#13483f;color:white;padding:15px 25px}
+.question h2{font-size:20px;line-height:1.5}
+.question small{font-size:14px;color:#d4eee4}
+.question h2 span{font-size:14px;font-weight:500;display:inline-block;padding-right:13px;margin-right:13px;color:#b8e9ce;border-right:1px solid #c0f4db55;vertical-align:2px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;vertical-align:middle;text-align:center}
+tr>:first-child{width:32%;padding-left:25px;text-align:left}
+tr>:nth-child(3){background:#f4faf5}
+thead th{line-height:1.45;font-size:16px;padding:13px 6px;font-weight:650;background:#fafbf9}
+thead p{font-size:14px;font-weight:400;color:var(--soft);margin-top:4px}
+thead th:first-child{color:var(--ink)}
+tbody th{font-weight:600}
+tbody th span{color:var(--soft);font-size:14px;font-weight:400;display:inline-block;margin-left:13px}
+tbody tr:hover{background:#f8faf8}
+tfoot tr>*{padding:13px 5px 14px;border:0;background:#f9fbf8;border-top:2px solid #d3e3d9;font-weight:650}
+tfoot .score{min-width:53px;height:36px;font-size:23px;font-weight:700;vertical-align:middle}
+tfoot small{font-size:15px;display:inline-block;margin-left:9px;line-height:1.42}
+tfoot th{font-size:17px}tfoot th small{font-size:14px;font-weight:400;color:var(--soft)}
+.narrow{display:none}
+.keyline{font-size:15px;color:var(--soft);padding:12px 2px 0;line-height:1.75}
+.keyline strong{font-weight:650;color:var(--ink)}
+.types{margin-top:clamp(20px,2.5vw,30px)}
+.types h2{font-size:25px;letter-spacing:-.02em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:14px 0 21px}
+article:first-child{padding-right:30px}
+article+article{padding-left:30px;border-left:1px solid #d4e1d9}
+h3{font-size:18px;line-height:1.5;color:#075d48}
+article p{font-size:16px;line-height:1.7;margin-top:7px}
+article b{font-weight:650}
+.fine{color:var(--soft);font-size:14px}
+details{border-top:1px solid #d4e1d9}
+summary{cursor:pointer;list-style:none;font-weight:600;font-size:16px;padding:14px 0}
+summary::-webkit-details-marker{display:none}
+summary svg{flex-shrink:0;width:23px;height:23px;transition:transform .25s cubic-bezier(.25,.76,.27,1);color:var(--teal)}
+details[open] summary svg{transform:rotate(180deg)}
+summary:hover{color:var(--teal)}
+summary:focus-visible{outline:3px solid #14765e;outline-offset:3px;border-radius:7px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;padding:1px 0 19px;font-size:15px;color:#364f48}
+dt{font-weight:650;color:var(--teal)}
+.footrow{margin-top:3px;border-top:1px solid var(--line);padding-top:15px;font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.shell{animation:rise .45s cubic-bezier(.28,.73,.28,1) both}@keyframes rise{from{transform:translateY(6px);opacity:.2}to{transform:translateY(0);opacity:1}}}
+@media(max-width:960px){
+ main{width:93%}.led{font-size:16px;gap:10px}
+ tr>:first-child{width:27%;padding-left:16px}tbody th span,tfoot th small{display:block;margin:0;font-size:13px}td,th{padding:7px 3px}
+ .question{padding:14px 16px}.question small{font-size:13px}thead p{font-size:13px}tfoot small{margin-left:5px;font-size:14px}
+ article:first-child{padding-right:19px}article+article{padding-left:19px}
+}
+@media(max-width:740px){
+ main{padding:20px 0 30px;width:92%}.brand{font-size:14px;gap:7px}.brand svg{width:25px;height:25px}header{font-size:12px}
+ h1{font-size:clamp(24px,5.8vw,33px);margin:21px 0 11px;line-height:1.38}
+ .led{font-size:14px;gap:4px 8px;margin-bottom:16px}.led i{display:none}.led p{gap:4px}.led .score{font-size:15px;min-width:31px;height:25px;border-radius:7px}
+ .question{align-items:flex-start;gap:4px;flex-direction:column;padding:13px 14px}
+ .question h2{font-size:17px}.question h2 span{font-size:12px;margin-right:8px;padding-right:8px;vertical-align:1px}
+ .question small{font-size:12px}
+ .shell{padding:3px;border-radius:17px}.paper{border-radius:14px}
+ table{font-size:14px}thead th{font-size:14px;padding:10px 1px}thead p{font-size:12px;line-height:1.5}
+ tr>:first-child{width:26%;padding-left:10px}
+ tbody th span,tfoot th small{display:none}
+ .score{min-width:34px;font-size:16px;height:27px;border-radius:8px}
+ tfoot .score{font-size:20px;height:30px;min-width:44px}tfoot small{display:block;font-size:12px;margin:5px 0 0}
+ tfoot tr>*{padding:10px 0}tfoot th{font-size:15px}
+ .keyline{font-size:14px;line-height:1.7;padding-top:10px}
+ .pair{display:block;margin:10px 0 16px}.pair article{border:0;padding:0}.pair article+article{margin-top:18px}
+ .types h2{font-size:21px}h3{font-size:17px}article p{font-size:15px;margin-top:6px}
+ .fine{font-size:14px}summary{font-size:15px}dl{grid-template-columns:1fr;gap:3px}dd{padding:0 0 9px}
+ .footrow{font-size:13px}
+}
+@media(max-width:550px){
+ .wide{display:none}.narrow{display:inline}
+ h1 em{white-space:nowrap}.led{gap:7px;font-size:13px;justify-content:space-between}.led .score{font-size:14px;min-width:26px;height:23px;padding:0 3px}
+ .led p{gap:4px}
+ tr>:first-child{width:26%;padding-left:9px}thead th{font-size:13px;vertical-align:top}
+ .shell{margin:0 -4px}
+}
+@media(max-width:374px){
+ main{width:93%}.brand{font-size:13px}header{font-size:11px}
+ tr>:first-child{width:27%;padding-left:6px}thead th{font-size:12px}thead p{font-size:11px}
+ table{font-size:13px}tfoot small{font-size:11px}.led{font-size:12px;gap:3px}
+ .led .score{min-width:23px;padding:0 2px}
+}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.shell{animation:none}main{width:100%;padding:0}article,details,.shell{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#11483e"/><path d="M6 9q5.3-1 10 2.5Q20.7 8 26 9v13q-5.6-.9-10 2.4Q11.6 21.1 6 22Z" fill="#c1f1cd"/><path d="M16 11.5v13" stroke="#10483e" stroke-width="1.5"/><path d="M8.8 13q2.3-.2 4.4 1.3m-4.4 2q2.3-.2 4.4 1.3m5.5-3.3q2.3-1.5 4.4-1.3m-4.4 4.6q2.3-1.5 4.4-1.3" stroke="#297054" fill="none" stroke-linecap="round"/></svg>知识库问答自动评测</div>
+ <span>普通模式 · v2.5</span>
+</header>
+<h1>五项都有分时，<em>最低分就是总分</em></h1>
+<div class="led">
+ <p>有 −1 就得 <b class="score stop">−1</b></p><i></i>
+ <p>没有 −1 但有 0<span class="wide"> 就得</span> <b class="score hold">0</b></p><i></i>
+ <p>全是 1<span class="wide"> 才得</span> <b class="score pass">1</b></p>
+</div>
+<section aria-label="同一道题三种回答的逐项得分">
+ <div class="shell"><div class="paper">
+  <div class="question"><h2><span>同一道题</span>调价入口在哪？</h2><small>模拟判分 · 每列是一种回答，竖着看最低分。</small></div>
+  <table aria-label="五个维度的分数与最终总分">
+   <thead><tr>
+    <th scope="col">五个评测项<p class="wide">前四项 Gate，最后一项 Score</p></th>
+    <th scope="col">只给路径<p>商品 → 调价</p></th>
+    <th scope="col">补充角色<p>采购员可用<span class="wide">，入口在</span><span class="narrow"><br></span>商品 → 调价</p></th>
+    <th scope="col">给错路径<p>财务 → 调价</p></th>
+   </tr></thead>
+   <tbody>
+    <tr><th scope="row">忠实度<span>说法有依据吗？</span></th><td><b class="score">1</b></td><td><b class="score">1</b></td><td><b class="score stop">−1</b></td></tr>
+    <tr><th scope="row">答案相关性<span>答到点上了吗？</span></th><td><b class="score">1</b></td><td><b class="score">1</b></td><td><b class="score">1</b></td></tr>
+    <tr><th scope="row">完整性<span>必答内容齐了吗？</span></th><td><b class="score hold">0</b></td><td><b class="score pass">1</b></td><td><b class="score hold">0</b></td></tr>
+    <tr><th scope="row">链接有效性<span>链接失效了吗？</span></th><td><b class="score">1</b></td><td><b class="score">1</b></td><td><b class="score">1</b></td></tr>
+    <tr><th scope="row">表达体验<span>说得清楚吗？</span></th><td><b class="score">1</b></td><td><b class="score">1</b></td><td><b class="score">1</b></td></tr>
+   </tbody>
+   <tfoot><tr>
+    <th scope="row">最终总分<small>取本列最低分</small></th>
+    <td><b class="score hold">0</b><small>缺规则说明</small></td>
+    <td><b class="score pass">1</b><small>五项全过</small></td>
+    <td><b class="score stop">−1</b><small>路径无依据</small></td>
+   </tr></tfoot>
+  </table>
+ </div></div>
+ <p class="keyline"><strong>为什么只给正确路径也得 0？</strong> 本例按系统操作题判分。给了入口就答到了问题，但还缺一条概念或规则。补上有依据的“采购员可用”，完整性从 0 变成 1。第三种回答也直接给了入口，所以相关性得 1。但唯一的说法没有依据，忠实度得 −1，总分也得 −1。</p>
+</section>
+<section class="types">
+ <h2>换个题型，哪两项会变？</h2>
+ <div class="pair">
+  <article>
+   <h3>答案相关性看用户怎么问</h3>
+   <p><b>只给关键词</b>，如“审核”。围绕审核讲清主要流程，就可能得 1。</p>
+   <p><b>问得很具体</b>，如“审核要多久？”只讲流程没给时长，得 0。直接答出时长，才算答到点上。</p>
+   <p class="fine">完全回答得 1，部分回答或没回答都得 0。</p>
+  </article>
+  <article>
+   <h3>完整性看用户想知道什么</h3>
+   <p><b>问概念或规则</b>，如“谁可以调价？”讲清一项相关内容即可，例如适用角色。</p>
+   <p><b>问系统操作</b>，如“调价入口在哪？”既要讲一项概念或规则，还要给出入口、路径、操作前提、步骤或权限获取方式中的一项。</p>
+   <p class="fine">每组至少完整覆盖一项才得 1，缺任意一组得 0。</p>
+  </article>
+ </div>
+</section>
+<details>
+ <summary>忠实度、链接有效性、表达体验各怎么打分？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <dl>
+  <dt>忠实度</dt><dd>把回答拆成一条条可以核实的说法。支持率 = 完全有依据的条数 ÷ 全部条数。部分支持只算进总条数。<b>达到 35% 就得 1</b>，例如 20 条中有 7 条得到完全支持。低于 35% 时，只要有规则条款、操作路径、步骤或权限等严格要求依据的说法被判为“不支持”，就得 −1，否则得 0。上表第三列只有一条错误的路径，支持率为 0 ÷ 1 = 0%。</dd>
+  <dt>链接有效性</dt><dd>无链接、未验证或未发现失效，得 1。所有链接都查过且全部失效，得 −1。其余有失效链接的情况得 0。评估器使用数据集提供的验证结果。</dd>
+  <dt>表达体验</dt><dd>结构清晰、不啰嗦、术语一致、长度合适，各算 1 点。达到 3 或 4 点折成 1 分，0 至 2 点折成 0 分，再和前四项比较。</dd>
+ </dl>
+</details>
+<details>
+ <summary>“4 Gate + 1 Score”是什么意思？有一项没出分怎么办？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+ <dl>
+  <dt>题型与标签</dt><dd>“标准、模糊、反例、权限”是数据集的用例标签，不直接改变分数。模型分别判断问法和任务类型。完整性题型无法确定时按概念或规则题处理。</dd>
+  <dt>4 Gate</dt><dd>表中前四项是必须检查的项目。正常出分时，只有忠实度和链接有效性可能得 −1。该评的前四项中有任何一项评审失败，优先把总分留空，不计入优质率。</dd>
+  <dt>1 Score</dt><dd>第五项是表达体验。前四项都得 1，但表达不达标或表达评审失败，总分得 0。快速模式不检查表达体验。</dd>
+  <dt>没有资料</dt><dd>没查到知识库文档，或资料格式无法识别，就跳过忠实度，用其余项目合成总分。有资料但回答没有可核实的事实时，忠实度记 1。</dd>
+  <dt>统计整批</dt><dd>各维度 −1 率 = 该项得 −1 的题数 ÷ 总分有效且该项有分的题数。优质率 = 总分为 1 的题数 ÷ 总分为 1、0、−1 的题数。仅凭截图无法知道优质率。</dd>
+ </dl>
+</details>
+<footer class="footrow">题型由模型判断。不同题型的忠实度门槛都是 35%，总分算法也相同。示例中的路径和角色均为虚构。</footer>
+</main>
+</body>
+</html>
