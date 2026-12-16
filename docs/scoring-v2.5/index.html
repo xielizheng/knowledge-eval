@@ -106,13 +106,45 @@ dt{font-weight:650;color:var(--teal)}
  .led .score{min-width:23px;padding:0 2px}
 }
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.shell{animation:none}main{width:100%;padding:0}article,details,.shell{break-inside:avoid}}
+
+.headtools,.codejump,.src-title,.codeitem,.codeactions,.get,.jump,.guide{display:flex;align-items:center;gap:10px}
+.headtools{gap:18px}
+a{color:var(--teal);text-underline-offset:4px}
+.codejump,.get,.jump,.guide{text-decoration:none;line-height:1.5;font-size:14px;font-weight:600}
+.codejump{padding:7px 14px;border-radius:22px;background:#e0eee5;gap:6px}
+.get{color:#fff;background:#105748;padding:10px 17px;border-radius:24px;gap:6px}
+.jump,.guide{gap:4px;padding:8px 0}
+.get svg,.codejump svg,.guide svg,.jump svg{width:16px;height:16px;flex-shrink:0}
+a:focus-visible{outline:3px solid #148f71;outline-offset:3px}
+.codejump:hover{background:#d2eadf}.get:hover{background:#003e32}.jump:hover,.guide:hover{text-decoration:underline}
+#source{scroll-margin-top:24px;margin:14px 0 20px;padding:22px 27px 18px;border-radius:21px;background:#e9f1eb}
+.src-title{justify-content:space-between;padding-bottom:7px}
+.src-title h2{font-size:23px;line-height:1.5;letter-spacing:-.02em}
+.src-title h2 small{font-size:14px;font-family:var(--num);margin-left:7px;color:var(--teal)}
+.codeitem{justify-content:space-between;padding:16px 0;gap:12px;border-bottom:1px solid #ceded4}
+.codeitem:last-of-type{border:0}
+.codeitem p{color:#425f56;font-size:15px;margin-top:2px}
+.codeitem h3{color:var(--ink);font-size:18px}
+.codeitem code{font:500 14px/1.5 ui-monospace,Menlo,monospace;color:#386354;margin-left:9px}
+.codeactions{gap:20px;flex-shrink:0}
+.src-note{font-size:14px;color:#38594f;background:#fafffb;padding:12px 16px;border-radius:12px}
+.src-note strong{color:#0b5a48}
+@media(max-width:740px){
+ .headtools{gap:11px}.codejump{font-size:13px;padding:6px 10px;gap:4px}
+ #source{padding:15px 17px;margin:12px 0}.src-title h2{font-size:20px}
+ .src-title h2 small,.guide{font-size:13px}.codeitem{align-items:stretch;flex-direction:column;padding:14px 0;gap:10px}
+ .codeitem h3{font-size:17px}.codeitem p{font-size:14px}
+ .codeactions{justify-content:flex-start;gap:21px}.src-note{font-size:13px;padding:11px 12px}
+}
+@media(max-width:465px){.headtools>span{display:none}}
+@media print{#source{break-inside:avoid}.codejump,.codeactions,.guide{display:none}}
 </style>
 </head>
 <body>
 <main>
 <header>
  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#11483e"/><path d="M6 9q5.3-1 10 2.5Q20.7 8 26 9v13q-5.6-.9-10 2.4Q11.6 21.1 6 22Z" fill="#c1f1cd"/><path d="M16 11.5v13" stroke="#10483e" stroke-width="1.5"/><path d="M8.8 13q2.3-.2 4.4 1.3m-4.4 2q2.3-.2 4.4 1.3m5.5-3.3q2.3-1.5 4.4-1.3m-4.4 4.6q2.3-1.5 4.4-1.3" stroke="#297054" fill="none" stroke-linecap="round"/></svg>知识库问答自动评测</div>
- <span>普通模式 · v2.5</span>
+ <div class="headtools"><span>普通模式 · v2.5</span><a class="codejump" href="#source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>配套脚本</a></div>
 </header>
 <h1>五项都有分时，<em>最低分就是总分</em></h1>
 <div class="led">
@@ -182,6 +214,27 @@ dt{font-weight:650;color:var(--teal)}
   <dt>统计整批</dt><dd>各维度 −1 率 = 该项得 −1 的题数 ÷ 总分有效且该项有分的题数。优质率 = 总分为 1 的题数 ÷ 总分为 1、0、−1 的题数。仅凭截图无法知道优质率。</dd>
  </dl>
 </details>
+<section id="source" aria-labelledby="source-heading">
+ <div class="src-title">
+  <h2 id="source-heading">配套脚本<small>v2.5</small></h2>
+  <a class="guide" target="_blank" rel="noopener noreferrer" href="https://github.com/xielizheng/knowledge-eval/blob/main/docs/scoring-v2.5/source/README.md">使用说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ </div>
+  <div class="codeitem">
+  <div><h3>评估器<code>evaluator.py</code></h3><p>逐题打分。调整 35% 支持率、题型要求或总分规则，改这个文件。</p></div>
+  <div class="codeactions">
+   <a class="get" href="source/evaluator.py" download="evaluator.py"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载评估器</a>
+   <a class="jump" href="https://github.com/xielizheng/knowledge-eval/blob/main/docs/scoring-v2.5/source/evaluator.py" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看评估器源码">查看源码<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+ </div>
+  <div class="codeitem">
+  <div><h3>指标集<code>indicator.py</code></h3><p>汇总整批结果。调整优质率、明细导出或报告图表，改这个文件。</p></div>
+  <div class="codeactions">
+   <a class="get" href="source/indicator.py" download="indicator.py"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载指标集</a>
+   <a class="jump" href="https://github.com/xielizheng/knowledge-eval/blob/main/docs/scoring-v2.5/source/indicator.py" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看指标集源码">查看源码<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+ </div>
+ <p class="src-note"><strong>运行前</strong>　公开版不含密钥和内部地址。请按使用说明配置模型服务。指标集默认不上传数据。</p>
+</section>
 <footer class="footrow">题型由模型判断。不同题型的忠实度门槛都是 35%，总分算法也相同。示例中的路径和角色均为虚构。</footer>
 </main>
 </body>
